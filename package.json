@@ -1,0 +1,19 @@
+{
+  "name": "e-comerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E-Commerce Order & Delivery Management System — OOP showcase",
+  "scripts": {
+    "install:all": "npm install --prefix server --include=dev && npm install --prefix client --include=dev",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "test": "npm test --prefix server",
+    "typecheck": "npm run typecheck --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

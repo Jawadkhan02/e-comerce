@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply font-body bg-[#FBF8F1] text-emerald-950 antialiased;
+  background-image:
+    radial-gradient(60rem 40rem at 110% -10%, rgba(198, 168, 106, 0.09), transparent 60%),
+    radial-gradient(50rem 36rem at -20% 20%, rgba(156, 131, 76, 0.06), transparent 55%),
+    radial-gradient(40rem 30rem at 60% 120%, rgba(140, 111, 63, 0.05), transparent 60%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(198, 168, 106, 0.35);
+  color: #17130c;
+}
+
+.glass {
+  background: rgba(255, 253, 248, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(23, 19, 12, 0.08);
+  box-shadow: 0 8px 32px -12px rgba(58, 47, 27, 0.18);
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.5) 50%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+}
+.card-shine:hover::after {
+  transform: translateX(120%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-gold-600 via-gold-400 to-gold-500;
+}
+
+/* Editorial eyebrow label — small caps, tracked out. */
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.28em];
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gold-200 rounded-full;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
