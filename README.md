@@ -11,6 +11,10 @@ A full-stack **order & delivery management system** built as an Object-Oriented 
 | Testing  | `node:test` + `tsx` (28 tests) |
 | Deploy   | Docker (multi-stage), single process serves API + built SPA |
 
+## Live demo
+
+> **https://send-fits-pale-ethics.trycloudflare.com** — a temporary public URL served from a Cloudflare tunnel to the running app (live while the machine is on). For a permanent host, deploy the Dockerfile to Render/Railway (see *Deploy with Docker*).
+
 ## Project structure
 
 ```

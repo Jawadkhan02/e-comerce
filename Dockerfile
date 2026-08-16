@@ -15,6 +15,7 @@ RUN npm ci
 # ---- Stage 3: runtime ------------------------------------------------------
 FROM node:20-alpine
 ENV NODE_ENV=production
+ENV PORT=7860
 WORKDIR /app/server
 
 COPY --from=server-deps /app/server/node_modules ./node_modules
