@@ -166,7 +166,7 @@ export class WalletPayment extends PaymentMethod {
   readonly #customer: Customer;
 
   constructor(customer: Customer) {
-    super("NovaCart Wallet");
+    super("MarketPulse Wallet");
     this.#customer = customer;
   }
 

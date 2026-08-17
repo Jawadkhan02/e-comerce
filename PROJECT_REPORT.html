@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MarketPulse — Full-Stack OOP E-Commerce System · Project Report</title>
+<style>
+  :root {
+    --gold: #b48a2f;
+    --gold-light: #e9d9ae;
+    --ivory: #fdf9f0;
+    --ink: #2b2115;
+    --muted: #6b5d47;
+    --panel: #fffdf6;
+    --line: #e6dcc4;
+    --code-bg: #1e1a12;
+    --code-ink: #f2e8cf;
+    --accent: #8a6b1f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--ink);
+    background: var(--ivory);
+    line-height: 1.65;
+  }
+  header.cover {
+    background: linear-gradient(135deg, #1c160c 0%, #3a2c14 60%, #6b541c 100%);
+    color: var(--gold-light);
+    padding: 56px 24px 48px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  header.cover h1 { margin: 0 0 6px; font-size: 2.4em; letter-spacing: 1px; }
+  header.cover .subtitle { font-style: italic; opacity: .92; font-size: 1.1em; }
+  header.cover .meta { margin-top: 18px; font-size: .95em; color: var(--gold-light); }
+  header.cover .meta span { display: inline-block; margin: 0 10px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  nav.toc {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin: 26px 0;
+    padding: 18px 26px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1.15em; color: var(--accent); }
+  nav.toc ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 40px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc a { color: var(--accent); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  main section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 26px 30px; margin: 26px 0; }
+  h2.section-title {
+    font-size: 1.5em;
+    color: var(--accent);
+    margin: 0 0 6px;
+    border-bottom: 2px solid var(--gold-light);
+    padding-bottom: 8px;
+  }
+  h3 { color: var(--accent); margin: 22px 0 8px; font-size: 1.12em; }
+  h4 { margin: 16px 0 6px; }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0; padding-left: 26px; }
+  li { margin: 4px 0; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: .9em; background: #f1e9d4; padding: 1px 5px; border-radius: 4px; color: #5a4410; }
+  pre {
+    background: var(--code-bg); color: var(--code-ink);
+    padding: 14px 18px; border-radius: 8px; overflow-x: auto;
+    font-family: Consolas, "Courier New", monospace; font-size: .85em; line-height: 1.5;
+    border-left: 4px solid var(--gold);
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .diagram {
+    background: #fbf6e9; border: 1px dashed var(--gold); border-radius: 10px;
+    padding: 18px; text-align: center; margin: 16px 0;
+  }
+  .box {
+    display: inline-block; background: #fff; border: 2px solid var(--gold);
+    border-radius: 8px; padding: 10px 18px; margin: 4px;
+    font-weight: bold; font-size: .95em; min-width: 150px;
+  }
+  .box small { display: block; font-weight: normal; color: var(--muted); font-size: .8em; }
+  .arrow { font-size: 1.3em; color: var(--gold); margin: 2px 0; }
+  .flow { display: flex; flex-direction: column; align-items: center; }
+  .flow .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; align-items: center; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95em; }
+  th, td { border: 1px solid var(--line); padding: 7px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4ecd8; color: var(--accent); }
+  tr:nth-child(even) td { background: #fdfaf0; }
+  blockquote {
+    margin: 12px 0; padding: 8px 16px; border-left: 4px solid var(--gold);
+    background: #fbf6e9; font-style: italic; color: #5a4a30;
+  }
+  .tag { display: inline-block; background: var(--gold); color: #fff; border-radius: 20px; padding: 2px 12px; font-size: .8em; margin: 2px 4px 2px 0; font-family: Consolas, monospace; }
+  .ref { color: var(--accent); font-family: Consolas, monospace; font-size: .88em; background: #f4ecd8; padding: 0 5px; border-radius: 3px; }
+  .footer-note { text-align: center; color: var(--muted); font-size: .9em; padding: 20px 0 40px; font-style: italic; }
+  @media print { nav.toc { break-after: page; } section { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <h1>MarketPulse — Full-Stack E-Commerce System</h1>
+  <div class="subtitle">An Object-Oriented Programming Showcase: Client · API · Domain · Persistence</div>
+  <div class="meta">
+    <span>React 19 · Express · TypeScript · PostgreSQL</span>
+    <span>Project Report</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#architecture">System Architecture</a></li>
+      <li><a href="#frontend">Frontend (React + Vite + Tailwind)</a></li>
+      <li><a href="#backend">Backend (Express + TypeScript)</a></li>
+      <li><a href="#database">Database (PostgreSQL)</a></li>
+      <li><a href="#connection">How the Backend Connects to the Database</a></li>
+      <li><a href="#oop">OOP Concepts — with Code References</a></li>
+      <li><a href="#lifecycle">Order Lifecycle</a></li>
+      <li><a href="#security">Security Hardening</a></li>
+      <li><a href="#testing">Testing (38 automated tests)</a></li>
+      <li><a href="#deploy">Deployment</a></li>
+      <li><a href="#run">Running the Project</a></li>
+      <li><a href="#structure">Project Structure</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============================== OVERVIEW ============================== -->
+  <section id="overview">
+    <h2 class="section-title">1. Overview</h2>
+    <p>
+      <strong>MarketPulse</strong> is a full-stack <strong>order &amp; delivery management system</strong> built as a
+      demonstration of Object-Oriented Programming. Products, payments, deliveries, discounts and customers are
+      modelled as <em>polymorphic domain objects</em>; the order lifecycle is driven purely through methods.
+      The defining rule of the codebase is: <strong>the code never branches on product type or payment type</strong>.
+    </p>
+    <table>
+      <tr><th>Layer</th><th>Technology</th><th>Location</th></tr>
+      <tr><td>Frontend (SPA)</td><td>React 19, TypeScript, Vite, Tailwind CSS, Framer Motion, React Router</td><td><span class="ref">client/</span></td></tr>
+      <tr><td>Backend (API)</td><td>Node.js, Express, TypeScript (run with <code>tsx</code>)</td><td><span class="ref">server/src/</span></td></tr>
+      <tr><td>Database</td><td>PostgreSQL via the <code>pg</code> driver</td><td><span class="ref">server/src/persistence/</span></td></tr>
+      <tr><td>Testing</td><td><code>node:test</code> + <code>tsx</code></td><td><span class="ref">server/test/</span></td></tr>
+      <tr><td>Deployment</td><td>Docker (multi-stage); single process serves the API <em>and</em> the built SPA</td><td><span class="ref">Dockerfile</span></td></tr>
+    </table>
+    <p>Demo credentials:</p>
+    <ul>
+      <li>Admin: <code>admin@demo.com</code> / <code>admin123</code></li>
+      <li>Customers: <code>alice@demo.com</code>, <code>bob@demo.com</code>, <code>charlotte@demo.com</code> (password <code>password123</code>)</li>
+    </ul>
+  </section>
+
+  <!-- ============================== ARCHITECTURE ============================== -->
+  <section id="architecture">
+    <h2 class="section-title">2. System Architecture</h2>
+    <p>The application is a classic three-tier architecture where the API layer is a <em>thin</em> transport for a
+    domain core that is completely independent of Express and PostgreSQL.</p>
+    <div class="diagram">
+      <div class="flow">
+        <div class="row"><span class="box">React SPA<small>client/src · browser</small></span></div>
+        <div class="arrow">▲▼</div>
+        <div class="row"><span class="box">Express API<small>server/src/api/routes.ts</small></span></div>
+        <div class="arrow">▼</div>
+        <div class="row"><span class="box">Services<small>Auth · Checkout · Order · Admin</small></span></div>
+        <div class="arrow">▼</div>
+        <div class="row"><span class="box">Domain Core ★<small>server/src/domain — pure OOP, no dependencies</small></span></div>
+        <div class="arrow">▼</div>
+        <div class="row"><span class="box">StorePersistence<small>server/src/persistence</small></span></div>
+        <div class="arrow">▼</div>
+        <div class="row"><span class="box">PostgreSQL<small>pg Pool · DATABASE_URL</small></span></div>
+      </div>
+    </div>
+    <p>Key architectural decisions:</p>
+    <ul>
+      <li><strong>Single process in production</strong> — the Express server serves both <code>/api/*</code> and the built React app from <code>client/dist</code> <span class="ref">server/src/index.ts:137-146</span>. There is no separate static host and no CORS problem in production.</li>
+      <li><strong>Dependency direction</strong> — <code>routes.ts</code> and <code>services/</code> talk to the <code>Store</code> façade; the domain never imports Express or <code>pg</code>.</li>
+      <li><strong>Dual persistence modes</strong> — with <code>DATABASE_URL</code> set the app persists to PostgreSQL; without it, it runs fully in-memory (zero-setup demo) <span class="ref">server/src/index.ts:21-41</span>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================== FRONTEND ============================== -->
+  <section id="frontend">
+    <h2 class="section-title">3. Frontend (React + Vite + Tailwind)</h2>
+    <p>The frontend is a React 19 single-page application written in TypeScript, styled with Tailwind CSS in a
+    gold-and-ivory "editorial luxury" theme, with <code>framer-motion</code> providing the animations.</p>
+
+    <h3>3.1 Routing — <span class="ref">client/src/App.tsx</span></h3>
+    <pre><code>// Routes are declared declaratively with react-router-dom
+&lt;Route path="/"              element={&lt;Shop /&gt;} /&gt;
+&lt;Route path="/checkout"      element={&lt;Checkout /&gt;} /&gt;
+&lt;Route path="/orders"        element={&lt;Orders /&gt;} /&gt;
+&lt;Route path="/orders/:id"    element={&lt;OrderDetail /&gt;} /&gt;
+&lt;Route path="/admin"         element={&lt;Admin /&gt;} /&gt;</code></pre>
+
+    <h3>3.2 Global state — <span class="ref">client/src/context/StoreContext.tsx</span></h3>
+    <p>A single <code>StoreProvider</code> context holds customer/admin session, catalog (products, delivery methods,
+    payment methods, discounts), cart, orders and toast notifications. All pages consume it via the
+    <code>useStore()</code> hook, so the whole app reflects one shared state.</p>
+
+    <h3>3.3 API client — <span class="ref">client/src/api/client.ts</span></h3>
+    <p>One typed fetch wrapper. It automatically:</p>
+    <ul>
+      <li>prepends the relative <code>/api</code> prefix (works identically on <code>localhost</code> and the deployed origin),</li>
+      <li>attaches the <code>Authorization: Bearer &lt;token&gt;</code> header when a session token exists in <code>localStorage</code> <span class="ref">client/src/api/client.ts:29-32</span>,</li>
+      <li>normalises server errors into a typed <code>ApiError</code> so the UI can render friendly messages.</li>
+    </ul>
+
+    <h3>3.4 Pages</h3>
+    <table>
+      <tr><th>Page</th><th>Purpose</th><th>Key features</th></tr>
+      <tr><td><code>Shop</code></td><td>Storefront catalogue</td><td>Hero with animated product orbit, product grid, add-to-cart</td></tr>
+      <tr><td><code>Checkout</code></td><td>Cart review + order placement</td><td>Delivery method, discounts, payment methods, wallet, confirm &amp; pay</td></tr>
+      <tr><td><code>Orders</code></td><td>Customer order list</td><td>Lifecycle statuses, totals, filters</td></tr>
+      <tr><td><code>OrderDetail</code></td><td>Single order view</td><td>Timeline, invoice, receipt, cancel / pay actions</td></tr>
+      <tr><td><code>Admin</code></td><td>Back-office dashboard</td><td>Order management, customers, restock, advance/cancel/refund (role-guarded)</td></tr>
+    </table>
+
+    <h3>3.5 Reusable components — <span class="ref">client/src/components/</span></h3>
+    <ul>
+      <li><code>Navbar</code> — champagne-coloured nav, demo-account switcher, wallet, mobile hamburger menu.</li>
+      <li><code>CartDrawer</code> — slide-out cart with quantity controls.</li>
+      <li><code>ProductCard</code> — polymorphic stock badge (physical shows stock, digital/subscription show "unlimited").</li>
+      <li><code>LifecycleTimeline</code> — visual order-status timeline.</li>
+      <li><code>StatusBadge</code>, <code>Toast</code>, <code>Confetti</code>, <code>AnimatedNumber</code>, <code>icons.tsx</code> (dependency-free SVG icon set), <code>Footer</code>.</li>
+    </ul>
+    <p>Supporting modules: <span class="ref">client/src/types.ts</span> (shared API types),
+    <span class="ref">client/src/lib/format.ts</span> (currency/date helpers).</p>
+  </section>
+
+  <!-- ============================== BACKEND ============================== -->
+  <section id="backend">
+    <h2 class="section-title">4. Backend (Express + TypeScript)</h2>
+
+    <h3>4.1 Server bootstrap — <span class="ref">server/src/index.ts</span></h3>
+    <ul>
+      <li><code>PORT</code> is read from the environment, defaulting to <code>4000</code> <span class="ref">index.ts:14</span>.</li>
+      <li>Boot-time store creation (seed once / hydrate from DB) — see §6.</li>
+      <li><strong>CORS</strong> — same-origin requests are allowed when the <code>Origin</code> matches the <code>Host</code>; cross-origin dev access is granted only to an explicit allowlist <span class="ref">index.ts:48-77</span>. Never <code>*</code>.</li>
+      <li><strong>Security headers</strong> — <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>no-referrer</code> <span class="ref">index.ts:81-87</span>.</li>
+      <li><strong>Rate limiting</strong> on credential endpoints (50 attempts / 10 min per IP) <span class="ref">index.ts:94-95</span>.</li>
+      <li><strong>Graceful shutdown</strong> — flushes pending persistence on <code>SIGINT</code>/<code>SIGTERM</code> <span class="ref">index.ts:167-176</span>.</li>
+    </ul>
+
+    <h3>4.2 REST routes — <span class="ref">server/src/api/routes.ts</span></h3>
+    <pre><code>export function buildRouter(store: Store) {
+  const auth    = new AuthService(store);
+  const checkout= new CheckoutService(store);
+  const orders  = new OrderService(store);
+  const admin   = new AdminService(store);
+  const router  = Router();
+  // ...
+  router.post("/auth/login", (req, res) => {
+    const { email, password } = req.body;
+    const result = handle(() => auth.login(email, password));
+    res.json(result);
+  });</code></pre>
+    <table>
+      <tr><th>Area</th><th>Endpoints</th></tr>
+      <tr><td>Auth</td><td><code>POST /api/auth/register</code>, <code>/login</code>, <code>/demo</code>, <code>GET /api/auth/me</code></td></tr>
+      <tr><td>Catalog</td><td><code>GET /api/products</code>, <code>/delivery-methods</code>, <code>/payment-methods</code>, <code>/discounts</code></td></tr>
+      <tr><td>Cart</td><td><code>GET /api/cart</code>, <code>POST /api/cart/items</code>, update / remove / clear</td></tr>
+      <tr><td>Checkout</td><td><code>POST /api/checkout/confirm</code>, <code>/confirm-and-pay</code></td></tr>
+      <tr><td>Orders</td><td><code>GET /api/orders</code>, <code>GET /api/orders/:id</code>, <code>/pay</code>, cancel, refund</td></tr>
+      <tr><td>Admin</td><td><code>GET /api/admin/orders</code>, <code>/api/admin/customers</code>, restock, advance — all role-guarded</td></tr>
+    </table>
+
+    <h3>4.3 Services — <span class="ref">server/src/services/</span></h3>
+    <ul>
+      <li><code>AuthService</code> — salted <code>scrypt</code> hashing, opaque expiring session tokens (24 h customer / 2 h admin).</li>
+      <li><code>CheckoutService</code> — draft → confirm → pay orchestration against the domain objects.</li>
+      <li><code>OrderService</code> — payment, cancellation, refunds.</li>
+      <li><code>AdminService</code> — order management against the <code>Store</code> façade (no <code>instanceof</code> branches).</li>
+      <li><code>RateLimiter</code> — in-memory sliding-window limiter returning <code>429</code> + <code>Retry-After</code>.</li>
+    </ul>
+
+    <h3>4.4 Serializers — <span class="ref">server/src/api/serializers.ts</span></h3>
+    <p>A thin mapping layer that converts domain objects into the JSON shapes the client expects — the domain never
+    knows about HTTP or JSON.</p>
+  </section>
+
+  <!-- ============================== DATABASE ============================== -->
+  <section id="database">
+    <h2 class="section-title">5. Database (PostgreSQL)</h2>
+    <p>The schema is defined idempotently (running it repeatedly is safe) in
+    <span class="ref">server/src/persistence/pg.ts:13-80</span>.</p>
+
+    <table>
+      <tr><th>Table</th><th>Purpose</th><th>Notable columns</th></tr>
+      <tr><td><code>users</code></td><td>Customers and admins</td><td><code>kind</code> (customer/admin), <code>tier</code>, <code>password_hash</code>, <code>wallet_balance NUMERIC</code></td></tr>
+      <tr><td><code>products</code></td><td>All product types</td><td><code>type</code>, <code>base_price NUMERIC</code>, <code>payload JSONB</code> — type-specific fields</td></tr>
+      <tr><td><code>discounts</code></td><td>Promo codes</td><td><code>code</code> PK, <code>type</code>, <code>payload JSONB</code></td></tr>
+      <tr><td><code>orders</code></td><td>Order headers</td><td><code>status</code>, <code>history JSONB</code>, payment fields, <code>invoice JSONB</code>, <code>refund JSONB</code></td></tr>
+      <tr><td><code>order_items</code></td><td>Order lines</td><td>FK to order + product, <code>quantity</code>, <code>unit_price NUMERIC</code>, <code>locked</code></td></tr>
+      <tr><td><code>order_discounts</code></td><td>Discounts applied to an order</td><td>FKs to order + discount</td></tr>
+      <tr><td><code>cart_lines</code></td><td>Persistent carts</td><td>FKs to customer + product, <code>quantity</code></td></tr>
+    </table>
+
+    <h3>5.1 Design choices</h3>
+    <ul>
+      <li><strong>Money as <code>NUMERIC</code></strong> — financial values survive round-trips exactly; no floating-point drift.</li>
+      <li><strong>Polymorphism via <code>JSONB</code> payloads</strong> — a product's type-specific fields (<code>stock</code>, <code>downloadLink</code>, <code>billingCycle</code>…) live in <code>payload</code>, so one <code>products</code> table serves all product subclasses.</li>
+      <li><strong>Deliberately not persisted</strong> — delivery methods and payment methods are stateless catalogue entries (and payment methods hold card numbers), so they are re-seeded on every boot and orders reference them <em>by type</em> <span class="ref">StorePersistence.ts:19-25</span>. Card numbers are never written to disk.</li>
+    </ul>
+  </section>
+
+  <!-- ============================== CONNECTION ============================== -->
+  <section id="connection">
+    <h2 class="section-title">6. How the Backend Connects to the Database</h2>
+
+    <h3>6.1 The connection pool — <span class="ref">server/src/index.ts:28-29</span></h3>
+    <pre><code>const ssl = /localhost|127\.0\.0\.1/.test(databaseUrl)
+  ? undefined
+  : { rejectUnauthorized: false };              // TLS only for hosted DBs
+
+const persistence = new StorePersistence(
+  new Pool({ connectionString: databaseUrl, ssl })
+);</code></pre>
+    <p>The <code>pg</code> <code>Pool</code> is created from <code>DATABASE_URL</code> (a standard
+    <code>postgresql://user:password@host:5432/dbname</code> connection string). SSL is negotiated automatically for
+    non-local databases (e.g. Render's hosted Postgres), while local development keeps plain connections.</p>
+
+    <h3>6.2 Boot flow — seed once, hydrate afterwards <span class="ref">server/src/index.ts:21-41</span></h3>
+    <pre><code>async function bootStore() {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {                    // no DB → pure in-memory demo
+    const { store } = buildSeedStore();
+    return { store, persistence: null };
+  }
+  const persistence = new StorePersistence(new Pool({ connectionString: databaseUrl, ssl }));
+  await persistence.init();              // CREATE TABLE IF NOT EXISTS …
+  if (await persistence.hasData()) {     // users exist → hydrate the domain
+    const store = new Store();
+    await persistence.hydrate(store);
+    return { store, persistence };
+  }
+  const { store } = buildSeedStore();    // empty DB → seed + save
+  await persistence.save(store);
+  return { store, persistence };
+}</code></pre>
+
+    <h3>6.3 Full-snapshot save / hydrate — <span class="ref">server/src/persistence/StorePersistence.ts</span></h3>
+    <p><code>StorePersistence</code> treats the in-memory <code>Store</code> as the source of truth and persists a
+    <em>full snapshot</em> of users, products, discounts, orders, order items, order discounts and cart lines:</p>
+    <ul>
+      <li><code>init()</code> — applies the idempotent <code>SCHEMA</code> <span class="ref">StorePersistence.ts:30-32</span>.</li>
+      <li><code>hasData()</code> — checks whether <code>users</code> already holds rows <span class="ref">StorePersistence.ts:34-38</span>.</li>
+      <li><code>save(store)</code> — serialises the whole store into rows inside a transaction.</li>
+      <li><code>hydrate(store)</code> — rebuilds the polymorphic domain objects from the <code>JSONB</code> payloads.</li>
+    </ul>
+
+    <h3>6.4 Write-through with debounce and shutdown flush</h3>
+    <pre><code>// after every non-GET request that succeeds, schedule a save
+app.use("/api", (req, res, next) => {
+  res.on("finish", () => {
+    if (req.method !== "GET" && res.statusCode &lt; 400) scheduleSave();
+  });
+  next();
+});</code></pre>
+    <p>Writes are debounced 400 ms (<span class="ref">index.ts:106-115</span>) so bursts of actions collapse into a single
+    transaction; a final save is forced on shutdown (<span class="ref">index.ts:117-129</span>).</p>
+
+    <blockquote>This design keeps the domain code pure and testable — the same <code>Store</code> objects run whether the
+    backing storage is a real PostgreSQL instance or nothing at all.</blockquote>
+  </section>
+
+  <!-- ============================== OOP ============================== -->
+  <section id="oop">
+    <h2 class="section-title">7. OOP Concepts — with Code References</h2>
+
+    <h3>7.1 Encapsulation</h3>
+    <ul>
+      <li><code>PhysicalProduct.#stock</code> is truly private; inventory changes <em>only</em> through
+      <code>deductStock()</code> / <code>restock()</code>, which guarantee stock never goes negative
+      <span class="ref">server/src/domain/productTypes.ts:8-78</span>.</li>
+      <li><code>Customer.#walletBalance</code> changes only via <code>debit()</code> / <code>credit()</code> — a wallet can never go negative.</li>
+      <li>Payment providers hide card numbers, CVV and balances behind <code>getMaskedDetail()</code>; raw card data never leaves the object.</li>
+    </ul>
+    <pre><code>deductStock(quantity: number): void {
+  if (quantity &gt; this.#stock) {
+    throw new Error(`Only ${this.#stock} unit(s) in stock, ${quantity} requested.`);
+  }
+  this.#stock -= quantity;      // can never go negative
+}</code></pre>
+
+    <h3>7.2 Abstraction</h3>
+    <ul>
+      <li><code>Product</code>, <code>PaymentMethod</code>, <code>DeliveryMethod</code> and <code>Discount</code> are abstract
+      bases defining a <strong>contract</strong> — <code>calculatePrice()</code>, <code>processPayment()</code>,
+      <code>getIcon()</code>, <code>calculateDiscount()</code>… Consumers depend on the contract, never on concrete classes.</li>
+      <li><code>Store</code> is the <strong>façade</strong> for the whole domain — routes and services talk to it,
+      not to individual objects <span class="ref">server/src/domain/Store.ts:19-171</span>.</li>
+    </ul>
+
+    <h3>7.3 Inheritance</h3>
+    <ul>
+      <li><code>PhysicalProduct</code>, <code>DigitalProduct</code>, <code>SubscriptionProduct</code>
+      <strong>extend <code>Product</code></strong> and reuse shared behaviour <span class="ref">server/src/domain/productTypes.ts:8-207</span>.</li>
+      <li><code>RegularCustomer</code>, <code>PremiumCustomer</code>, <code>BusinessCustomer</code> extend <code>Customer</code>,
+      inheriting wallet/order logic and overriding only discount + shipping policies
+      <span class="ref">server/src/domain/customerTypes.ts</span>.</li>
+      <li><code>StandardDelivery</code> / <code>ExpressDelivery</code> / <code>SameDayDelivery</code> all inherit from <code>DeliveryMethod</code> <span class="ref">server/src/domain/deliveryTypes.ts</span>.</li>
+    </ul>
+    <pre><code>class PhysicalProduct  extends Product { /* … */ }
+class DigitalProduct   extends Product { /* … */ }
+class SubscriptionProduct extends Product { /* … */ }</code></pre>
+
+    <h3>7.4 Polymorphism</h3>
+    <ul>
+      <li><strong>Products:</strong> <code>Order.calculateSubtotal()</code> calls <code>product.calculatePrice(qty)</code> —
+      a subscription bills 10 months for a yearly plan, a physical product prices per unit, and the order knows none of it
+      <span class="ref">server/src/domain/productTypes.ts:171-174</span>.</li>
+      <li><strong>Payments:</strong> <code>Order.confirmAndPay()</code> calls <code>payment.processPayment(total)</code>, then
+      receipt-based <code>refundPayment()</code>. <code>CreditCard</code>, <code>BankTransfer</code>, <code>DigitalWallet</code>
+      and the customer's own <code>WalletPayment</code> plug in identically.</li>
+      <li><strong>Discounts:</strong> fixed, percentage, BOGO and seasonal discounts each apply themselves via <code>applyTo()</code>.</li>
+      <li><strong>Polymorphic stock:</strong> <code>getStock()</code> returns <code>number | null</code> — physical products report
+      inventory, digital/subscription products are an "infinite stock" no-op <span class="ref">productTypes.ts:121-123</span>.</li>
+    </ul>
+    <pre><code>// SubscriptionProduct.calculatePrice — the ORDER doesn't know this logic:
+calculatePrice(quantity: number): number {
+  const months = this.#billingCycle === "yearly" ? 10 : 1;
+  return this._basePrice * months * quantity;   // yearly = 2 months free
+}</code></pre>
+
+    <h3>7.5 Composition vs Aggregation</h3>
+    <ul>
+      <li><strong>Composition</strong> — an <code>Order</code> <em>composes</em> <code>OrderItem</code>s: items exist only within the
+      order and die with it. Verified by the test <em>"Order composes OrderItems"</em>.</li>
+      <li><strong>Aggregation</strong> — the <code>Store</code> <em>aggregates</em> <code>Product</code>s: removing a product from the
+      store leaves the object alive; it is simply no longer listed <span class="ref">Store.ts:47-53</span>. Verified by the test
+      <em>"Store aggregates products"</em> <span class="ref">server/test/domain.test.ts:282</span>.</li>
+    </ul>
+    <pre><code>// Store.removeProduct — the product object itself is untouched
+const [removed] = this.#products.splice(idx, 1);
+return removed;                 // it lives on independently (aggregation)</code></pre>
+
+    <h3>7.6 What the design deliberately avoids</h3>
+    <ul>
+      <li><code>Order</code> never branches on <code>product.type === "subscription"</code> — pricing is polymorphic.</li>
+      <li><code>AdminService</code> works against the <code>Store</code> façade and abstract contracts, <strong>not</strong>
+      <code>instanceof</code> checks per concrete type.</li>
+      <li>There is no duck-typing workaround — a <code>type</code> string never drives behaviour; the <strong>class itself</strong> carries the behaviour.</li>
+    </ul>
+  </section>
+
+  <!-- ============================== LIFECYCLE ============================== -->
+  <section id="lifecycle">
+    <h2 class="section-title">8. Order Lifecycle</h2>
+    <pre>DRAFT → CONFIRMED (stock reserved) → PAID (invoice + receipt)
+      → PROCESSING → SHIPPED → DELIVERED
+      ↘ CANCELLED (stock + payment reversed)
+      ↘ REFUNDED   (receipt credited back)</pre>
+    <p>Rules enforced in <span class="ref">server/src/domain/Order.ts</span>:</p>
+    <ul>
+      <li>Stock is reserved on confirm, restored on cancel.</li>
+      <li>An order with no items cannot be confirmed.</li>
+      <li>A delivered or cancelled order cannot be cancelled / shipped again.</li>
+      <li>A payment receipt can never be refunded twice.</li>
+      <li>The wallet payment is <strong>credited back</strong> to the customer on refund.</li>
+    </ul>
+  </section>
+
+  <!-- ============================== SECURITY ============================== -->
+  <section id="security">
+    <h2 class="section-title">9. Security Hardening</h2>
+    <ul>
+      <li><strong>Passwords hashed with salted <code>crypto.scrypt</code></strong> (OWASP cost parameters <code>N=16384 r=8 p=1</code>),
+      self-describing hash format <code>scrypt$N$r$p$salt$hash</code> — verifiable by tests <span class="ref">server/test/security.test.ts</span>.</li>
+      <li><strong>Opaque expiring session tokens</strong> — 24 h customers, 2 h admins; revoked server-side, swept periodically.</li>
+      <li><strong>Role guard on every <code>/admin</code> route</strong> — customer token → 403, no token → 401.</li>
+      <li><strong>Rate limiting</strong> on credential endpoints — 50 attempts / 10 min per IP → <code>429</code> + <code>Retry-After</code>.</li>
+      <li><strong>CORS allowlist</strong> + same-origin fast path — never <code>*</code>.</li>
+      <li><strong>Security headers</strong> — <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>no-referrer</code>.</li>
+    </ul>
+  </section>
+
+  <!-- ============================== TESTING ============================== -->
+  <section id="testing">
+    <h2 class="section-title">10. Testing — 38 automated tests</h2>
+    <table>
+      <tr><th>Suite</th><th>Count</th><th>Covers</th></tr>
+      <tr><td><code>server/test/domain.test.ts</code></td><td>28</td><td>Pricing per product type, stock rules, order state machine, refunds, discounts (BOGO/seasonal), wallet safety, composition vs aggregation, end-to-end seeded order</td></tr>
+      <tr><td><code>server/test/security.test.ts</code></td><td>10</td><td>scrypt hashing, token expiry (admin &lt; customer), rate-limit sliding window + per-IP isolation</td></tr>
+    </table>
+    <pre><code>npm test              # runs both suites with node:test + tsx
+npm run typecheck     # tsc --noEmit over the whole server</code></pre>
+    <p>Example test that proves the polymorphism rule (<span class="ref">domain.test.ts:78</span>):
+    <em>"order never branches on product type"</em> — one order pricing path handles physical, digital and subscription items.</p>
+  </section>
+
+  <!-- ============================== DEPLOY ============================== -->
+  <section id="deploy">
+    <h2 class="section-title">11. Deployment</h2>
+
+    <h3>11.1 Docker — <span class="ref">Dockerfile</span></h3>
+    <p>A three-stage build (<code>client build → server deps → slim runtime</code>); the compiled SPA is copied inside the
+    server image, so one container serves the whole application:</p>
+    <pre><code>docker build -t marketpulse .
+docker run -p 4000:4000 marketpulse        # PORT env to override; default 7860 in the image</code></pre>
+
+    <h3>11.2 Render blueprint — <span class="ref">render.yaml</span></h3>
+    <p>A single web service (free plan) that runs <code>npm run install:all && npm run build</code> then <code>npm start</code>,
+    wired to a hosted PostgreSQL via the <code>DATABASE_URL</code> env var and a <code>/api/health</code> health check.</p>
+
+    <h3>11.3 Live demo (current)</h3>
+    <p>The app is also exposed through a Cloudflare quick tunnel to a local production server — useful for instant
+    public sharing while the machine is on. (Verify with <code>GET /api/health</code>.)</p>
+  </section>
+
+  <!-- ============================== RUN ============================== -->
+  <section id="run">
+    <h2 class="section-title">12. Running the Project</h2>
+    <pre><code># 1. install everything (server + client)
+npm run install:all
+
+# 2. run API (:4000) + storefront (:5173) with hot reload
+npm run dev
+
+# 3. verify
+npm run typecheck     # server tsc --noEmit
+npm test              # 38 tests
+npm run build         # type-safe production build of the client
+
+# 4. production single-process mode
+npm run build
+npm start             # server serves /api + the SPA from client/dist</code></pre>
+    <p>Database optional — set <code>DATABASE_URL</code> in <code>server/.env</code> to enable PostgreSQL persistence,
+    or run without it for a fully in-memory demo.</p>
+  </section>
+
+  <!-- ============================== STRUCTURE ============================== -->
+  <section id="structure">
+    <h2 class="section-title">13. Project Structure</h2>
+    <pre><code>e-comerce/
+├── client/                    # React + Vite storefront
+│   └── src/
+│       ├── api/client.ts      # typed fetch wrapper, token handling
+│       ├── components/        # Navbar, ProductCard, CartDrawer, LifecycleTimeline, Toast…
+│       ├── context/StoreContext.tsx   # global cart/auth/catalog state
+│       ├── pages/             # Shop, Checkout, Orders, OrderDetail, Admin
+│       ├── lib/format.ts      # currency helpers
+│       └── types.ts           # shared API types
+├── server/
+│   ├── src/
+│   │   ├── index.ts           # bootstrap: CORS, headers, rate-limit, SPA serving
+│   │   ├── api/               # routes.ts + serializers.ts (thin transport layer)
+│   │   ├── services/          # Auth, Checkout, Order, Admin, RateLimiter
+│   │   ├── domain/            # ★ OOP core — pure, no framework dependencies
+│   │   ├── persistence/       # pg.ts (pool + schema) + StorePersistence.ts
+│   │   └── data/SeedData.ts   # seeded store with demo customers
+│   └── test/                  # domain.test.ts (28) + security.test.ts (10)
+├── Dockerfile                 # 3-stage build, single-process runtime
+├── render.yaml                # Render blueprint (web service + Postgres)
+└── package.json               # root convenience scripts</code></pre>
+  </section>
+
+  <div class="footer-note">
+    MarketPulse — Object-Oriented Programming showcase · Built with React 19, Express, TypeScript &amp; PostgreSQL.
+  </div>
+</div>
+
+</body>
+</html>

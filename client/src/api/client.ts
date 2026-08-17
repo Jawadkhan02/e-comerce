@@ -7,7 +7,7 @@ export class ApiError extends Error {
   }
 }
 
-const TOKEN_KEY = "novacart_token";
+const TOKEN_KEY = "ecommerce_token";
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);

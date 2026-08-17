@@ -11,7 +11,7 @@ export function Footer() {
                 N
               </span>
               <span className="font-display text-2xl font-semibold tracking-wide">
-                Nova<span className="italic text-gold-400">Cart</span>
+                Market<span className="italic text-gold-400">Pulse</span>
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-gold-100/60">
@@ -38,7 +38,7 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-gold-500/15 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-gold-100/40">
-            © {new Date().getFullYear()} NovaCart — an OOP e-commerce showcase.
+            © {new Date().getFullYear()} MarketPulse — an OOP e-commerce showcase.
           </p>
           <p className="text-xs text-gold-100/40">Demo accounts: alice@ · bob@ · charlotte@demo.com</p>
         </div>

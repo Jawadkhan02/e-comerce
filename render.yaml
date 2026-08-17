@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: novacart
+    name: marketpulse
     runtime: node
     plan: free
     buildCommand: npm run install:all && npm run build
@@ -9,11 +9,11 @@ services:
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: novacart-db
+          name: marketpulse-db
           property: connectionString
 
 databases:
-  - name: novacart-db
+  - name: marketpulse-db
     plan: free
-    databaseName: novacart
-    user: novacart
+    databaseName: marketpulse
+    user: marketpulse

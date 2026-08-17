@@ -65,10 +65,10 @@ export function Navbar() {
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2 h-16 lg:h-[4.5rem]">
         <Link to="/" className="flex items-center gap-2 sm:gap-3 group">
           <span className="grid place-items-center w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-gold-500/50 bg-ink-950 text-gold-300 font-display text-base sm:text-lg group-hover:border-gold-400 transition-colors">
-            N
+            M
           </span>
           <span className="font-display text-xl sm:text-2xl font-semibold tracking-wide">
-            Nova<span className="text-gradient italic">Cart</span>
+            Market<span className="text-gradient italic">Pulse</span>
           </span>
         </Link>
 

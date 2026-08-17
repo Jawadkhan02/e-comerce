@@ -1,4 +1,4 @@
-# NovaCart — E-Commerce OOP System
+# MarketPulse — E-Commerce OOP System
 
 A full-stack **order & delivery management system** built as an Object-Oriented Programming (OOP) showcase. Products, payments, deliveries, discounts and customers are modelled as polymorphic domain objects; the order lifecycle is driven purely through methods — **the code never branches on product type or payment type**.
 
@@ -151,10 +151,10 @@ npm start            # server serves the SPA from client/dist AND the /api
 
 ```bash
 # build (multi-stage: client build → server deps → slim runtime)
-docker build -t novacart .
+docker build -t marketpulse .
 
 # run — one process serves API + storefront
-docker run -p 4000:4000 novacart
+docker run -p 4000:4000 marketpulse
 ```
 
 Open http://localhost:4000. Set `PORT` via `-e PORT=8080` to change the port. The container ships the compiled SPA inside the server image, so no separate static host is needed.
